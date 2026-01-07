@@ -1,0 +1,32 @@
+CREATE TABLE Users (
+    id SERIAL PRIMARY KEY,
+    username VARCHAR(100) UNIQUE NOT NULL,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE Tours (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    description TEXT,
+    date TIMESTAMPTZ NOT NULL,
+    location VARCHAR(255) NOT NULL,
+    price DECIMAL(10, 2) NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE Tickets (
+    id SERIAL PRIMARY KEY,
+    user_id INT NOT NULL REFERENCES Users(id),
+    tour_id INT NOT NULL REFERENCES Tours(id),
+    purchase_date TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    quantity INT NOT NULL,
+    total_price DECIMAL(10, 2) NOT NULL
+);
+
+CREATE POLICY select_policy ON Users
+    FOR SELECT USING (true);
+
+CREATE POLICY insert_policy ON Tickets
+    FOR INSERT WITH CHECK (true);

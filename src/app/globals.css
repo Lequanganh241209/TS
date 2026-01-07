@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #1DB954;
+    --color-secondary: #1ED760;
+    --color-accent: #FFFFFF;
+    --color-background: #121212;
+    --color-foreground: #EAEAEA;
+  }
+
+  .dark {
+    --color-background: #181818;
+    --color-foreground: #F5F5F5;
+  }
+}
